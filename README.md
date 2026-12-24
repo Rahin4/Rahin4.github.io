@@ -11,7 +11,7 @@
 
 ## About
 
-I work across economics, AI, Data and software development.
+I work across Economics, AI, Data and Development.
 
 ## Featured Work
 
