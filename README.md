@@ -17,6 +17,7 @@ I work across Economics, AI, Data and Development.
 
 | Project | Focus |
 | --- | --- |
+| [Rethinking Human Capital and Growth](https://github.com/Rahin4/rethinking) | Panel Stata research on skill composition, institutional quality, and economic growth across 43 economies |
 | [Renewable Energy & Electricity Grid Losses](https://github.com/Rahin4/Renewable-Energy-Integration-and-Energy-System-Efficiency) | Panel econometrics, System GMM, PPML, threshold, quantile, and heterogeneous-slope models |
 | [AI Adoption & Employment](https://github.com/Rahin4/Ai-Adoption-and-Job-replacement-Study) | Research design and econometric analysis of AI adoption and employment |
 | [Tuhin Portfolio & CMS](https://github.com/Rahin4/tuhin-site) | Next.js 16, Express 5, SQLite, Zod, and a secure admin CMS |
