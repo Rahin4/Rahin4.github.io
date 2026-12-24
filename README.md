@@ -2,7 +2,7 @@
 
 # Hi, I'm Ataharul Islam Rahin
 
-**Tech enthusiast pursuing a career in economics and AI research**
+**Tech enthusiast pursuing  Economics,Data and AI**
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-sisme-111827?style=for-the-badge&logo=github&logoColor=white)](https://rahin4.github.io/sisme/)
 [![GitHub](https://img.shields.io/badge/GitHub-Rahin4-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rahin4)
