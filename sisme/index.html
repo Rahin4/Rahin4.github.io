@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal music player with search, playlists, favorites, shuffle, repeat, and volume controls.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='52'%3E%F0%9F%8E%B5%3C/text%3E%3C/svg%3E">
+  <title>Music App</title>
+  <link rel="stylesheet" href="audio.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-mark" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18c0 1.7-1.8 3-4 3s-4-1.3-4-3 1.8-3 4-3 4 1.3 4 3Zm12-2c0 1.7-1.8 3-4 3s-4-1.3-4-3 1.8-3 4-3 4 1.3 4 3Z"/></symbol>
+    <symbol id="icon-library" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 6v15m4-14h8m-8 4h8"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.5Z"/></symbol>
+    <symbol id="icon-queue" viewBox="0 0 24 24"><path d="M4 6h16M4 11h16M4 16h10m2 1 4 3v-6l-4 3Z"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20l17-17M21 16v5h-5M4 4l5 5m3 3 9 9"/></symbol>
+    <symbol id="icon-previous" viewBox="0 0 24 24"><path d="M6 5v14M19 6 8 12l11 6V6Z"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="M18 5v14M5 6l11 6-11 6V6Z"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7V5Z"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zm6 0h3v14h-3z"/></symbol>
+    <symbol id="icon-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+  </svg>
+  <main class="music-app">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="Sisme music app"><span class="brand-mark"><svg><use href="#icon-mark"></use></svg></span><span>Sisme<span class="brand-caption">YOUR PERSONAL LISTENING ROOM</span></span></a>
+      <nav class="views" aria-label="Music views">
+        <button type="button" data-view="all" class="active" aria-current="page"><svg><use href="#icon-library"></use></svg><span>All songs</span></button>
+        <button type="button" data-view="favorites"><svg><use href="#icon-heart"></use></svg><span>Favorites</span></button>
+        <button type="button" data-view="queue"><svg><use href="#icon-queue"></use></svg><span>Queue</span></button>
+      </nav>
+      <label class="search" for="music-search">
+        <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+        <input id="music-search" type="search" placeholder="Search songs or artists" autocomplete="off">
+        <button id="search-clear" type="button" aria-label="Clear search"><svg><use href="#icon-close"></use></svg></button>
+      </label>
+      <div class="sidebar-note"><span class="note-orb"></span><span>Made for the moments<br>between the noise.</span></div>
+    </aside>
+
+    <section class="library" aria-label="Music library">
+      <header class="library-header">
+        <div class="library-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR SOUND, YOUR SPACE</p>
+          <h1 data-view-panel="all">A little more <span>music.</span></h1>
+          <h1 data-view-panel="favorites" hidden>Your <span>favorites.</span></h1>
+          <h1 data-view-panel="queue" hidden>Up next in the <span>queue.</span></h1>
+          <p class="library-description">A handpicked collection for slow mornings, long rides, and everything in between.</p>
+        </div>
+      </header>
+      <div class="collection-heading"><span><span class="heading-line"></span> THE COLLECTION</span><span id="track-count">27 TRACKS</span></div>
+      <div id="track-list" class="track-list"></div>
+    </section>
+
+    <footer class="player" aria-label="Now playing">
+      <div class="now-playing">
+        <img id="now-playing-cover" src="img/images.jpg" alt="">
+        <div>
+          <strong id="now-playing-title">Fix You</strong>
+          <span id="now-playing-artist">Coldplay</span>
+        </div>
+        <button id="favorite-button" class="icon-button favorite-button" type="button"
+          aria-label="Add current track to favorites" aria-pressed="false"><svg><use href="#icon-heart"></use></svg></button>
+      </div>
+
+      <div class="transport">
+        <div class="transport-buttons">
+          <button id="shuffle-button" class="icon-button" type="button" aria-label="Shuffle" aria-pressed="false"><svg><use href="#icon-shuffle"></use></svg></button>
+          <button id="previous-button" class="icon-button" type="button" aria-label="Previous track"><svg><use href="#icon-previous"></use></svg></button>
+          <button id="play-button" class="play-button" type="button" aria-label="Play"><svg><use href="#icon-play"></use></svg></button>
+          <button id="next-button" class="icon-button" type="button" aria-label="Next track"><svg><use href="#icon-next"></use></svg></button>
+          <button id="repeat-button" class="icon-button" type="button" aria-label="Repeat off" aria-pressed="false" data-mode="off"><svg><use href="#icon-repeat"></use></svg></button>
+        </div>
+        <div class="timeline-row">
+          <span id="current-time">0:00</span>
+          <input id="timeline" type="range" min="0" max="100" value="0" aria-label="Track position">
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <label class="volume">
+        <svg aria-label="Volume"><use href="#icon-volume"></use></svg>
+        <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+      </label>
+      <p id="player-status" class="sr-only" aria-live="polite"></p>
+    </footer>
+  </main>
+  <script src="audio.js"></script>
+</body>
+</html>
