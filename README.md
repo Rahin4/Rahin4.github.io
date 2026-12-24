@@ -11,7 +11,7 @@
 
 ## About
 
-I work across economics, AI, data analysis, and software development. My projects combine reproducible research with practical applications built using Python, Stata, R, JavaScript, Node.js, Express, and Next.js.
+I work across economics, AI, Data and software development.
 
 ## Featured Work
 
