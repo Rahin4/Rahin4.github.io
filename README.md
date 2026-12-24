@@ -1,44 +1,38 @@
 <div align="center">
 
-# Hi, I'm Ataharul Islam Rahin
+# Ataharul Islam Rahin
 
-**Tech enthusiast pursuing Economics, Data and AI**
+### Economics · AI · Data · Software
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-rahin4.github.io-2563eb?style=for-the-badge&logo=github&logoColor=white)](https://rahin4.github.io/) [![GitHub](https://img.shields.io/badge/GitHub-Rahin4-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rahin4)
+I explore questions at the intersection of economics and technology, and build practical tools that make ideas useful.
+
+[![Portfolio](https://img.shields.io/badge/Explore-Portfolio-2457F5?style=for-the-badge)](https://rahin4.github.io/)
+[![GitHub](https://img.shields.io/badge/Find_me_on-GitHub-111827?style=for-the-badge&logo=github)](https://github.com/Rahin4)
 
 </div>
 
-## About
+---
 
-I work across Economics, AI, Data and Development.
+## Selected work
 
-## Featured Work
-
-| Project | Focus |
+| Project | What it explores |
 | --- | --- |
-| [Rethinking Human Capital and Growth](https://github.com/Rahin4/rethinking) | Panel Stata research on skill composition, institutional quality, and economic growth across 43 economies |
-| [Renewable Energy & Electricity Grid Losses](https://github.com/Rahin4/Renewable-Energy-Integration-and-Energy-System-Efficiency) | Panel econometrics, System GMM, PPML, threshold, quantile, and heterogeneous-slope models |
-| [AI Adoption & Employment](https://github.com/Rahin4/Ai-Adoption-and-Job-replacement-Study) | Research design and econometric analysis of AI adoption and employment |
-| [Tuhin Portfolio & CMS](https://github.com/Rahin4/tuhin-site) | Next.js 16, Express 5, SQLite, Zod, and a secure admin CMS |
-| [Coaching App](https://github.com/Rahin4/Coaching_app) | Python-based coaching application |
-| [Data Analysis](https://github.com/Rahin4/data-analysis) | Exploratory analysis and practical data science notebooks |
-| [Raw Node REST API](https://github.com/Rahin4/Raw-Node-RESTapi) | REST API built with Node.js core modules |
-| [Sisme Music App](https://rahin4.github.io/sisme/) | Music app hosted on GitHub Pages |
+| [Sisme](https://rahin4.github.io/sisme/) | A personal music player with search, favorites, playlists, and playback controls. |
+| [Education &amp; Economic Growth](https://github.com/Rahin4/rethinking) | How skill composition and institutional quality relate to growth across economies. |
+| [Renewable Energy &amp; Grid Efficiency](https://github.com/Rahin4/Renewable-Energy-Integration-and-Energy-System-Efficiency) | Panel-data research on renewable energy integration and electricity grid losses. |
+| [AI Adoption &amp; Employment](https://github.com/Rahin4/Ai-Adoption-and-Job-replacement-Study) | Research on the relationship between AI adoption and employment outcomes. |
+| [Data Analysis](https://github.com/Rahin4/data-analysis) | Exploratory analysis and practical data science notebooks. |
+| [Coaching App](https://github.com/Rahin4/Coaching_app) | A Python application for coaching workflows and practice activities. |
 
-## Research Interests
+## Interests
 
-- Applied economics and energy economics
-- Artificial intelligence and labor markets
-- Econometrics and causal inference
-- Data-driven policy analysis
+`Applied economics` · `AI & labor markets` · `Econometrics` · `Energy` · `Data-driven policy`
 
-## Technology
+## Tools I use
 
-**Languages & tools:** Python, Stata, R, JavaScript, HTML, CSS, SQL, C
-
-**Development:** Node.js, Express, Next.js, FastAPI, Jupyter Notebook, SQLite
-
-## Connect
-
-- Portfolio: [rahin4.github.io](https://rahin4.github.io/)
-- GitHub: [github.com/Rahin4](https://github.com/Rahin4)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Stata](https://img.shields.io/badge/Stata-1A5F91?style=flat-square)
+![R](https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111827)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
