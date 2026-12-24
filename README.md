@@ -4,7 +4,7 @@
 
 **Tech enthusiast pursuing a career in economics and AI research**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-rahin4.github.io-111827?style=for-the-badge&logo=github&logoColor=white)](https://rahin4.github.io/sisme/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-sisme-111827?style=for-the-badge&logo=github&logoColor=white)](https://rahin4.github.io/sisme/)
 [![GitHub](https://img.shields.io/badge/GitHub-Rahin4-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rahin4)
 
 </div>
@@ -40,5 +40,5 @@ I work across Economics, AI, Data and Development.
 
 ## Connect
 
-- Portfolio: [rahin4.github.io](https://rahin4.github.io/sisme/)
+- Portfolio: [rahin4.github.io/sisme/](https://rahin4.github.io/sisme/)
 - GitHub: [github.com/Rahin4](https://github.com/Rahin4)
