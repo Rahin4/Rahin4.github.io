@@ -1,493 +1,545 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f3ec">
-    <meta name="description" content="Ataharul Islam Rahin explores the connections between economics, data, and technology.">
-    <title>Ataharul Islam Rahin — Economics, Data &amp; Technology</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --paper: #f5f3ec;
-        --ink: #18251f;
-        --muted: #68736b;
-        --line: #d8d9ce;
-        --green: #315e46;
-        --lime: #d5ef70;
-        --orange: #e47750;
-        --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-      }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fd">
+  <meta name="description" content="Ataharul Islam Rahin builds reproducible research and practical software across economics, AI, and data.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2318263f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial' font-size='34' font-weight='700' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+  <title>Ataharul Islam Rahin — Economics, AI &amp; Data</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --navy: #18263f;
+      --muted: #68738a;
+      --blue: #315df5;
+      --blue-dark: #2346b8;
+      --blue-pale: #edf2ff;
+      --paper: #f8fafc;
+      --white: #ffffff;
+      --line: #dfe5ef;
+      --sans: Inter, "Segoe UI", Arial, sans-serif;
+    }
 
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: var(--sans);
-        -webkit-font-smoothing: antialiased;
-      }
-      a { color: inherit; }
-      a:focus-visible { outline: 3px solid var(--orange); outline-offset: 5px; }
-      .shell { width: min(1160px, calc(100% - 56px)); margin: 0 auto; }
-      .topbar {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 82px;
-        border-bottom: 1px solid var(--line);
-      }
-      .signature {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 13px;
-        font-weight: 750;
-        letter-spacing: -.02em;
-        text-decoration: none;
-      }
-      .signature-mark {
-        display: grid;
-        width: 30px;
-        height: 30px;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--green);
-        color: var(--lime);
-        font-family: var(--serif);
-        font-size: 17px;
-      }
-      nav { display: flex; gap: 30px; align-items: center; }
-      nav a {
-        color: #46544b;
-        font-size: 12px;
-        font-weight: 650;
-        text-decoration: none;
-      }
-      nav a:hover { color: var(--orange); }
-      .hero {
-        display: grid;
-        grid-template-columns: 1.12fr .88fr;
-        align-items: center;
-        gap: 50px;
-        min-height: 610px;
-        padding: 72px 0 82px;
-      }
-      .eyebrow, .section-kicker {
-        color: var(--green);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: .17em;
-        text-transform: uppercase;
-      }
-      .eyebrow { display: flex; align-items: center; gap: 10px; }
-      .eyebrow::before {
-        width: 22px;
-        height: 1px;
-        background: var(--orange);
-        content: "";
-      }
-      h1 {
-        max-width: 670px;
-        margin: 25px 0 21px;
-        font-family: var(--serif);
-        font-size: clamp(52px, 7.2vw, 88px);
-        font-weight: 500;
-        letter-spacing: -.065em;
-        line-height: .99;
-      }
-      h1 span { color: var(--green); font-style: italic; }
-      .intro {
-        max-width: 490px;
-        margin: 0;
-        color: var(--muted);
-        font-size: 16px;
-        line-height: 1.8;
-      }
-      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
-      .button {
-        display: inline-flex;
-        min-height: 46px;
-        align-items: center;
-        justify-content: center;
-        gap: 12px;
-        padding: 0 18px;
-        border: 1px solid var(--green);
-        border-radius: 3px;
-        background: var(--green);
-        color: white;
-        font-size: 12px;
-        font-weight: 700;
-        text-decoration: none;
-        transition: transform .18s ease, background .18s ease;
-      }
-      .button:hover { transform: translateY(-2px); background: #244a36; }
-      .button.secondary { background: transparent; color: var(--green); }
-      .button.secondary:hover { background: #e9eee5; }
-      .button .arrow { font-size: 16px; line-height: 1; }
-      .art {
-        position: relative;
-        display: grid;
-        min-height: 380px;
-        place-items: center;
-        overflow: hidden;
-        border: 1px solid #d7d9ce;
-        border-radius: 48% 48% 4px 4px;
-        background:
-          radial-gradient(ellipse at 50% 43%, rgba(213, 239, 112, .55), transparent 33%),
-          linear-gradient(145deg, #e6e8d9, #e6eee3 56%, #e9e4d8);
-      }
-      .art::before, .art::after {
-        position: absolute;
-        width: 265px;
-        height: 265px;
-        border: 1px solid rgba(49, 94, 70, .24);
-        border-radius: 50%;
-        content: "";
-      }
-      .art::after { width: 355px; height: 355px; border-color: rgba(49, 94, 70, .14); }
-      .art-note {
-        position: absolute;
-        z-index: 1;
-        padding: 8px 11px;
-        border: 1px solid rgba(24, 37, 31, .16);
-        background: rgba(245, 243, 236, .8);
-        color: var(--green);
-        font-size: 9px;
-        font-weight: 750;
-        letter-spacing: .1em;
-        text-transform: uppercase;
-      }
-      .art-note.top { top: 18%; right: 8%; transform: rotate(5deg); }
-      .art-note.bottom { bottom: 18%; left: 7%; transform: rotate(-5deg); }
-      .art-center { position: relative; z-index: 1; width: min(76%, 270px); }
-      .art-center svg { display: block; width: 100%; height: auto; }
-      .art-caption {
-        position: absolute;
-        right: 18px;
-        bottom: 15px;
-        color: #66756a;
-        font-size: 9px;
-        letter-spacing: .08em;
-        text-transform: uppercase;
-      }
-      .ticker {
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        min-height: 59px;
-        border-top: 1px solid var(--line);
-        border-bottom: 1px solid var(--line);
-        color: #58675c;
-        font-size: 10px;
-        font-weight: 750;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-      }
-      .ticker span { display: inline-flex; align-items: center; gap: 24px; }
-      .ticker span::after { color: var(--orange); content: "✳"; font-size: 12px; }
-      section { padding: 97px 0; }
-      .section-head {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 24px;
-        margin-bottom: 37px;
-      }
-      h2 {
-        margin: 10px 0 0;
-        font-family: var(--serif);
-        font-size: clamp(36px, 5vw, 55px);
-        font-weight: 500;
-        letter-spacing: -.05em;
-        line-height: 1.05;
-      }
-      .section-side {
-        max-width: 330px;
-        margin: 0 0 4px;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.7;
-      }
-      .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-      .work-card {
-        position: relative;
-        display: flex;
-        min-height: 240px;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 27px 28px 24px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, .24);
-        text-decoration: none;
-        transition: border-color .2s ease, transform .2s ease;
-      }
-      .work-card:hover { transform: translateY(-3px); border-color: var(--green); }
-      .work-card.featured { min-height: 310px; grid-row: span 2; background: var(--green); color: var(--paper); }
-      .card-meta {
-        display: flex;
-        width: 100%;
-        align-items: center;
-        justify-content: space-between;
-        color: var(--muted);
-        font-size: 9px;
-        font-weight: 750;
-        letter-spacing: .13em;
-        text-transform: uppercase;
-      }
-      .featured .card-meta { color: #c7d7c8; }
-      .card-icon {
-        display: grid;
-        width: 60px;
-        height: 60px;
-        margin: 30px 0 22px;
-        place-items: center;
-        border: 1px solid rgba(213, 239, 112, .35);
-        border-radius: 50%;
-        color: var(--lime);
-        font-family: var(--serif);
-        font-size: 27px;
-      }
-      .work-card h3 {
-        margin: 28px 0 8px;
-        font-family: var(--serif);
-        font-size: 26px;
-        font-weight: 500;
-        letter-spacing: -.035em;
-      }
-      .featured h3 { margin-top: 0; font-size: 38px; }
-      .work-card p {
-        max-width: 440px;
-        margin: 0;
-        color: var(--muted);
-        font-size: 12px;
-        line-height: 1.7;
-      }
-      .featured p { color: #d5dfd4; }
-      .card-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: auto;
-        padding-top: 20px;
-        color: var(--green);
-        font-size: 11px;
-        font-weight: 750;
-      }
-      .featured .card-link { color: var(--lime); }
-      .about {
-        display: grid;
-        grid-template-columns: .8fr 1.2fr;
-        gap: 90px;
-        border-top: 1px solid var(--line);
-      }
-      .about-copy {
-        max-width: 620px;
-        margin: 0;
-        color: #59655d;
-        font-family: var(--serif);
-        font-size: clamp(22px, 2.5vw, 30px);
-        line-height: 1.55;
-      }
-      .about-copy strong { color: var(--ink); font-weight: 500; }
-      .interests {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0 24px;
-        margin-top: 28px;
-        border-top: 1px solid var(--line);
-      }
-      .interest {
-        padding: 15px 0;
-        border-bottom: 1px solid var(--line);
-        color: #4d5a51;
-        font-size: 11px;
-        font-weight: 650;
-      }
-      .interest::before { margin-right: 9px; color: var(--orange); content: "↗"; }
-      .contact {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 30px;
-        padding: 42px;
-        background: #e8eadf;
-      }
-      .contact h2 { max-width: 600px; font-size: clamp(32px, 4.5vw, 49px); }
-      .contact .button { flex: 0 0 auto; }
-      footer {
-        display: flex;
-        justify-content: space-between;
-        gap: 20px;
-        padding: 25px 0 30px;
-        color: var(--muted);
-        font-size: 10px;
-      }
-      footer a { text-decoration-color: #aeb6a9; text-underline-offset: 3px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #93b4ff;
+      outline-offset: 4px;
+    }
+    .shell { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
 
-      @media (max-width: 760px) {
-        .shell { width: min(100% - 36px, 560px); }
-        .topbar { min-height: 68px; }
-        nav { gap: 15px; }
-        nav a { font-size: 10px; }
-        nav a:first-child { display: none; }
-        .hero { grid-template-columns: 1fr; gap: 38px; min-height: auto; padding: 73px 0 58px; }
-        h1 { max-width: 550px; font-size: clamp(55px, 13vw, 78px); }
-        .art { min-height: 330px; }
-        .ticker { gap: 17px; overflow: hidden; white-space: nowrap; }
-        .ticker span { gap: 17px; }
-        section { padding: 72px 0; }
-        .section-head { display: block; }
-        .section-side { margin-top: 17px; }
-        .work-grid { grid-template-columns: 1fr; }
-        .work-card.featured { grid-row: auto; }
-        .about { grid-template-columns: 1fr; gap: 27px; }
-        .contact { align-items: flex-start; flex-direction: column; padding: 30px 24px; }
-        footer { flex-wrap: wrap; }
-      }
-      @media (max-width: 390px) {
-        .signature { font-size: 11px; }
-        nav { gap: 11px; }
-        nav a { font-size: 9px; }
-        .hero-actions { align-items: stretch; flex-direction: column; }
-        .button { width: 100%; }
-        .interests { grid-template-columns: 1fr; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="shell topbar">
-      <a class="signature" href="#top" aria-label="Ataharul Islam Rahin, home">
-        <span class="signature-mark" aria-hidden="true">R</span>
-        <span>ATAHARUL ISLAM RAHIN</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#work">Selected work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Connect <span aria-hidden="true">↗</span></a>
-      </nav>
-    </header>
+    .topbar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      min-height: 92px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid transparent;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--navy);
+      color: white;
+      font-size: 14px;
+    }
+    nav { display: flex; align-items: center; gap: 32px; }
+    nav a {
+      position: relative;
+      color: #59678c;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: -7px;
+      left: 0;
+      height: 2px;
+      background: var(--blue);
+      content: "";
+      transform: scaleX(0);
+      transition: transform 180ms ease;
+    }
+    nav a:hover { color: var(--blue); }
+    nav a:hover::after { transform: scaleX(1); }
 
-    <main id="top">
-      <div class="shell hero">
-        <div>
-          <div class="eyebrow">Economics · Data · Technology</div>
-          <h1>Curious about how the world <span>works.</span></h1>
-          <p class="intro">
-            I’m Ataharul Islam Rahin. I explore questions at the meeting point of
-            economics, data, and technology—from research to things people can use.
-          </p>
-          <div class="hero-actions">
-            <a class="button" href="#work">Explore selected work <span class="arrow" aria-hidden="true">↘</span></a>
-            <a class="button secondary" href="https://github.com/Rahin4" target="_blank" rel="noreferrer">Find me on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-        <div class="art" role="img" aria-label="An abstract illustration of connected ideas and data">
-          <span class="art-note top">People + progress</span>
-          <span class="art-note bottom">Questions worth asking</span>
-          <div class="art-center" aria-hidden="true">
-            <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M130 22C147 63 197 63 238 74C197 91 197 139 238 186C190 169 153 196 130 238C111 193 62 174 22 186C59 148 62 101 22 74C70 72 111 63 130 22Z" fill="#315E46"/>
-              <path d="M130 67C142 94 169 105 193 111C168 121 151 142 130 191C109 148 92 131 67 121C94 111 116 98 130 67Z" fill="#D5EF70"/>
-              <circle cx="130" cy="129" r="15" fill="#E47750"/>
-              <path d="M43 47L217 212M217 46L42 213" stroke="#F5F3EC" stroke-opacity=".62" stroke-width="1.5"/>
-              <circle cx="43" cy="47" r="5" fill="#E47750"/>
-              <circle cx="217" cy="46" r="5" fill="#D5EF70"/>
-              <circle cx="42" cy="213" r="5" fill="#D5EF70"/>
-              <circle cx="217" cy="212" r="5" fill="#E47750"/>
-            </svg>
-          </div>
-          <span class="art-caption">Ideas in relation · 01</span>
+    .hero {
+      display: grid;
+      min-height: 625px;
+      grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+      align-items: center;
+      gap: 62px;
+      padding: 64px 0 72px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 24px;
+      height: 2px;
+      background: var(--blue);
+      content: "";
+    }
+    h1 {
+      max-width: 760px;
+      margin: 22px 0 24px;
+      color: var(--navy);
+      font-size: clamp(64px, 7vw, 92px);
+      font-weight: 850;
+      letter-spacing: -0.066em;
+      line-height: 0.98;
+    }
+    h1 span {
+      color: var(--blue);
+      position: relative;
+      white-space: nowrap;
+    }
+    .intro {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 1.7vw, 20px);
+      line-height: 1.72;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 18px;
+      border: 1px solid var(--navy);
+      border-radius: 10px;
+      background: var(--navy);
+      color: white;
+      font-size: 14px;
+      font-weight: 750;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(24, 38, 63, 0.12);
+      transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+    }
+    .button:hover {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(49, 93, 245, 0.18);
+    }
+    .button.secondary {
+      border-color: var(--line);
+      background: white;
+      color: var(--ink);
+      box-shadow: none;
+    }
+    .button.secondary:hover { border-color: #aab8d4; background: #fbfcff; }
+
+    .portrait {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      border: 1px solid #dce3f0;
+      border-radius: 28px;
+      background:
+        linear-gradient(145deg, rgba(49, 93, 245, 0.10), transparent 45%),
+        linear-gradient(145deg, #eef3ff, #e7edf8);
+      box-shadow: 0 25px 70px rgba(46, 68, 112, 0.11);
+    }
+    .portrait::before {
+      position: absolute;
+      width: 330px;
+      height: 330px;
+      right: -70px;
+      bottom: -85px;
+      border: 1px solid rgba(49, 93, 245, 0.20);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 48px rgba(49, 93, 245, 0.035), 0 0 0 96px rgba(49, 93, 245, 0.025);
+    }
+    .portrait-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.45;
+      background-image: linear-gradient(#bfc9dc 1px, transparent 1px), linear-gradient(90deg, #bfc9dc 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+    }
+    .orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 245px;
+      height: 245px;
+      border: 1px solid rgba(49, 93, 245, 0.30);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .orbit::before, .orbit::after {
+      position: absolute;
+      border: 1px solid rgba(49, 93, 245, 0.20);
+      border-radius: 50%;
+      content: "";
+    }
+    .orbit::before { inset: 32px; }
+    .orbit::after { inset: 68px; background: white; box-shadow: 0 14px 34px rgba(49, 93, 245, 0.16); }
+    .orbit-symbol {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      color: var(--blue);
+      font-family: Georgia, serif;
+      font-size: 66px;
+      transform: translate(-50%, -50%);
+    }
+    .data-point {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      min-height: 40px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(49, 93, 245, 0.12);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      box-shadow: 0 9px 24px rgba(46, 68, 112, 0.10);
+      backdrop-filter: blur(8px);
+    }
+    .data-point::before { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); content: ""; }
+    .point-one { top: 17%; left: 9%; }
+    .point-two { right: 7%; bottom: 18%; }
+    .point-three { left: 12%; bottom: 10%; }
+    .portrait-label {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      color: #7a86a1;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .ticker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .ticker span {
+      display: flex;
+      min-height: 62px;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--line);
+      color: #67738b;
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+    .ticker span:last-child { border-right: 0; }
+
+    section { padding: 100px 0; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 38px;
+    }
+    .section-kicker {
+      margin-bottom: 10px;
+      color: var(--blue);
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(42px, 5vw, 62px);
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+    .section-side { max-width: 350px; margin: 0 0 4px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    .work-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .work-card {
+      position: relative;
+      display: flex;
+      min-height: 270px;
+      grid-column: span 4;
+      flex-direction: column;
+      padding: 26px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+      text-decoration: none;
+      box-shadow: 0 8px 26px rgba(46, 68, 112, 0.04);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .work-card.featured {
+      min-height: 390px;
+      grid-column: span 8;
+      grid-row: span 2;
+      background: var(--navy);
+      color: white;
+    }
+    .work-card:hover { border-color: #aab8d4; transform: translateY(-5px); box-shadow: 0 16px 38px rgba(46, 68, 112, 0.10); }
+    .work-card.featured:hover { border-color: #687da8; box-shadow: 0 20px 44px rgba(24, 38, 63, 0.20); }
+    .card-meta { display: flex; justify-content: space-between; color: #7d889f; font-size: 9px; font-weight: 850; letter-spacing: 0.11em; text-transform: uppercase; }
+    .featured .card-meta { color: #b8c5df; }
+    .card-icon {
+      display: grid;
+      width: 78px;
+      height: 78px;
+      margin: auto 0 24px;
+      place-items: center;
+      border: 1px solid rgba(166, 192, 255, 0.22);
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #a8bfff;
+      font-size: 36px;
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .work-card h3 { margin: 0 0 9px; color: var(--navy); font-size: 24px; letter-spacing: -0.035em; }
+    .featured h3 { margin-top: 0; color: white; font-size: 42px; }
+    .work-card p { max-width: 520px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .featured p { color: #c1cbe0; font-size: 15px; }
+    .card-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 18px; color: var(--blue); font-size: 12px; font-weight: 800; }
+    .featured .card-link { color: #afc1ff; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 80px;
+      border-top: 1px solid var(--line);
+    }
+    .about-copy { max-width: 680px; margin: 0; color: #59657a; font-size: clamp(20px, 2.2vw, 28px); line-height: 1.55; }
+    .about-copy strong { color: var(--navy); }
+    .interests { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 30px; }
+    .interest { min-height: 54px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: white; color: #59657a; font-size: 12px; font-weight: 750; }
+    .interest::before { margin-right: 9px; color: var(--blue); content: "↗"; }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 46px;
+      border: 1px solid #d6def0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #edf2ff, #f7f9ff);
+    }
+    .contact h2 { max-width: 680px; font-size: clamp(38px, 5vw, 58px); }
+    .contact .button { flex: 0 0 auto; }
+
+    footer {
+      display: flex;
+      min-height: 92px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid var(--line);
+      color: #80899a;
+      font-size: 11px;
+    }
+    footer a { text-decoration-color: #abb5c7; text-underline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .shell { width: min(100% - 36px, 720px); }
+      .hero { grid-template-columns: 1fr; gap: 44px; min-height: auto; padding: 72px 0 58px; }
+      h1 { max-width: 650px; }
+      .portrait { min-height: 350px; }
+      .work-card, .work-card.featured { grid-column: span 6; }
+      .work-card.featured { grid-column: span 12; grid-row: auto; }
+      .about { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 620px) {
+      .topbar { min-height: 72px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 30px; height: 30px; }
+      nav { gap: 16px; }
+      nav a { font-size: 12px; }
+      nav a:first-child { display: none; }
+      .hero { padding-top: 58px; }
+      h1 { font-size: clamp(52px, 16vw, 72px); }
+      .intro { font-size: 16px; }
+      .portrait { min-height: 300px; }
+      .point-three { display: none; }
+      .ticker { grid-template-columns: repeat(2, 1fr); }
+      .ticker span:nth-child(2) { border-right: 0; }
+      .ticker span:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      section { padding: 72px 0; }
+      .section-head { display: block; }
+      .section-side { margin-top: 16px; }
+      .work-card, .work-card.featured { min-height: 250px; grid-column: span 12; }
+      .work-card.featured { min-height: 340px; }
+      .interests { grid-template-columns: 1fr; }
+      .contact { align-items: flex-start; flex-direction: column; padding: 30px 24px; }
+      footer { align-items: flex-start; flex-direction: column; justify-content: center; }
+    }
+    @media (max-width: 390px) {
+      .shell { width: calc(100% - 28px); }
+      nav a:nth-child(2) { display: none; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .button { width: 100%; }
+      .portrait { min-height: 270px; }
+      .point-two { right: 4%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar" id="top">
+    <a class="brand" href="#top" aria-label="Ataharul Islam Rahin, home">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>Ataharul Islam Rahin</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">Economics · AI · Data · Software</div>
+        <h1 id="hero-title">Tech enthusiast pursuing <span>economics</span> and AI research.</h1>
+        <p class="intro">I build reproducible research and practical software projects across econometrics, machine learning, Python, JavaScript, and full-stack development.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/Rahin4" target="_blank" rel="noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
         </div>
       </div>
+      <div class="portrait" role="img" aria-label="Abstract visualization of economics, data, and technology">
+        <div class="portrait-grid" aria-hidden="true"></div>
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="orbit-symbol" aria-hidden="true">R</div>
+        <span class="data-point point-one">Economics</span>
+        <span class="data-point point-two">AI &amp; data</span>
+        <span class="data-point point-three">Software</span>
+        <span class="portrait-label">Ideas into impact · 01</span>
+      </div>
+    </section>
 
-      <div class="shell ticker" aria-label="Areas of focus">
-        <span>Applied economics</span><span>Research</span><span>Data analysis</span><span>Useful software</span>
+    <div class="shell ticker" aria-label="Areas of focus">
+      <span>Applied economics</span>
+      <span>AI research</span>
+      <span>Data analysis</span>
+      <span>Software development</span>
+    </div>
+
+    <section class="shell" id="work">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Selected work</div>
+          <h2>Projects &amp; research</h2>
+        </div>
+        <p class="section-side">A mix of applied research and useful tools—built to answer questions clearly and make ideas tangible.</p>
       </div>
 
-      <section class="shell" id="work">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">A few things I’ve been working on</div>
-            <h2>Selected work</h2>
-          </div>
-          <p class="section-side">Research, experiments, and small digital products—each starting with a question worth exploring.</p>
-        </div>
-        <div class="work-grid">
-          <a class="work-card featured" href="/sisme/">
-            <div class="card-meta"><span>01 / A listening room</span><span>Live ↗</span></div>
-            <div class="card-icon" aria-hidden="true">♫</div>
-            <h3>Sisme</h3>
-            <p>A personal music app for finding a song, saving favorites, and settling into a handpicked collection.</p>
-            <span class="card-link">Open the music app <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="work-card" href="https://github.com/Rahin4/Renewable-Energy-Integration-and-Energy-System-Efficiency" target="_blank" rel="noreferrer">
-            <div class="card-meta"><span>02 / Energy economics</span><span>Research ↗</span></div>
-            <h3>Energy &amp; efficiency</h3>
-            <p>Panel-data research on renewable energy, grid losses, and energy-system efficiency.</p>
-            <span class="card-link">View project <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="work-card" href="https://github.com/Rahin4/rethinking" target="_blank" rel="noreferrer">
-            <div class="card-meta"><span>03 / Growth &amp; human capital</span><span>Research ↗</span></div>
-            <h3>Education and growth</h3>
-            <p>Exploring how skill composition and institutional quality connect education to economic growth.</p>
-            <span class="card-link">View project <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="work-card" href="https://github.com/Rahin4/Ai-Adoption-and-Job-replacement-Study" target="_blank" rel="noreferrer">
-            <div class="card-meta"><span>04 / AI &amp; work</span><span>Research ↗</span></div>
-            <h3>AI adoption &amp; employment</h3>
-            <p>A research project examining the relationship between AI adoption and employment.</p>
-            <span class="card-link">View project <span aria-hidden="true">↗</span></span>
-          </a>
-          <a class="work-card" href="https://github.com/Rahin4/data-analysis" target="_blank" rel="noreferrer">
-            <div class="card-meta"><span>05 / Data</span><span>Notebooks ↗</span></div>
-            <h3>Data analysis</h3>
-            <p>Exploratory analysis and practical data-science projects.</p>
-            <span class="card-link">View project <span aria-hidden="true">↗</span></span>
-          </a>
-        </div>
-      </section>
+      <div class="work-grid">
+        <a class="work-card featured" href="/sisme/">
+          <div class="card-meta"><span>01 / Digital product</span><span>Live ↗</span></div>
+          <div class="card-icon" aria-hidden="true">♫</div>
+          <h3>Sisme</h3>
+          <p>A personal music app for searching songs, saving favorites, building a queue, and listening in a quiet, focused space.</p>
+          <span class="card-link">Open music app <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="work-card" href="https://github.com/Rahin4/rethinking" target="_blank" rel="noreferrer">
+          <div class="card-meta"><span>02 / Economics</span><span>Research ↗</span></div>
+          <h3>Education &amp; growth</h3>
+          <p>How skill composition and institutions shape the relationship between education and economic growth.</p>
+          <span class="card-link">View project <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="work-card" href="https://github.com/Rahin4/Renewable-Energy-Integration-and-Energy-System-Efficiency" target="_blank" rel="noreferrer">
+          <div class="card-meta"><span>03 / Energy</span><span>Research ↗</span></div>
+          <h3>Energy efficiency</h3>
+          <p>Panel-data research on renewable integration, grid losses, and energy-system efficiency.</p>
+          <span class="card-link">View project <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="work-card" href="https://github.com/Rahin4/Ai-Adoption-and-Job-replacement-Study" target="_blank" rel="noreferrer">
+          <div class="card-meta"><span>04 / AI &amp; work</span><span>Research ↗</span></div>
+          <h3>AI &amp; employment</h3>
+          <p>Examining the relationship between AI adoption, research investment, and labor-market outcomes.</p>
+          <span class="card-link">View project <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
 
-      <section class="shell about" id="about">
+    <section class="shell about" id="about">
+      <div>
+        <div class="section-kicker">About</div>
+        <h2>Following interesting questions.</h2>
+      </div>
+      <div>
+        <p class="about-copy">I work across <strong>economics, AI, data, and development</strong>. I’m interested in careful research, clear explanations, and building practical tools that turn ideas into something useful.</p>
+        <div class="interests" aria-label="Areas of interest">
+          <div class="interest">Applied economics</div>
+          <div class="interest">AI &amp; labor markets</div>
+          <div class="interest">Econometrics</div>
+          <div class="interest">Data &amp; software</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell" id="contact">
+      <div class="contact">
         <div>
-          <div class="section-kicker">A little about me</div>
-          <h2>Following the<br>interesting questions.</h2>
+          <div class="section-kicker">Let’s connect</div>
+          <h2>Have a question worth exploring?</h2>
         </div>
-        <div>
-          <p class="about-copy">
-            I work across <strong>economics, AI, data, and development</strong>.
-            I’m drawn to careful research and clear explanations—and to building
-            approachable tools that make an idea tangible.
-          </p>
-          <div class="interests" aria-label="Research interests">
-            <div class="interest">Applied &amp; energy economics</div>
-            <div class="interest">AI and labor markets</div>
-            <div class="interest">Econometrics &amp; causal inference</div>
-            <div class="interest">Data-driven policy</div>
-          </div>
-        </div>
-      </section>
+        <a class="button" href="https://github.com/Rahin4" target="_blank" rel="noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
 
-      <section class="shell" id="contact">
-        <div class="contact">
-          <div>
-            <div class="section-kicker">Have a good question?</div>
-            <h2>Let’s follow it somewhere interesting.</h2>
-          </div>
-          <a class="button" href="https://github.com/Rahin4" target="_blank" rel="noreferrer">Say hello on GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-    </main>
-
-    <footer class="shell">
-      <span>© <span id="year">2026</span> Ataharul Islam Rahin</span>
-      <span>Made with curiosity · <a href="https://github.com/Rahin4" target="_blank" rel="noreferrer">GitHub</a></span>
-    </footer>
-  </body>
+  <footer class="shell">
+    <span>© <span id="year">2026</span> Ataharul Islam Rahin</span>
+    <span><a href="https://github.com/Rahin4" target="_blank" rel="noreferrer">GitHub</a> · Economics, AI &amp; software</span>
+  </footer>
+</body>
 </html>
