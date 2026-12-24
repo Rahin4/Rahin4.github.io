@@ -4,7 +4,7 @@
 
 **Tech enthusiast pursuing Economics, Data and AI**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-rahin4.github.io-2563eb?style=for-the-badge&logo=github&logoColor=white)](https://rahin4.github.io/) [![Sisme](https://img.shields.io/badge/Sisme-Music_App-ec8fbd?style=for-the-badge&logo=music&logoColor=white)](https://rahin4.github.io/sisme/) [![GitHub](https://img.shields.io/badge/GitHub-Rahin4-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rahin4)
+[![Portfolio](https://img.shields.io/badge/Portfolio-rahin4.github.io-2563eb?style=for-the-badge&logo=github&logoColor=white)](https://rahin4.github.io/) [![GitHub](https://img.shields.io/badge/GitHub-Rahin4-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rahin4)
 
 </div>
 
@@ -23,6 +23,7 @@ I work across Economics, AI, Data and Development.
 | [Coaching App](https://github.com/Rahin4/Coaching_app) | Python-based coaching application |
 | [Data Analysis](https://github.com/Rahin4/data-analysis) | Exploratory analysis and practical data science notebooks |
 | [Raw Node REST API](https://github.com/Rahin4/Raw-Node-RESTapi) | REST API built with Node.js core modules |
+| [Sisme Music App](https://rahin4.github.io/sisme/) | Music app hosted on GitHub Pages |
 
 ## Research Interests
 
@@ -40,5 +41,4 @@ I work across Economics, AI, Data and Development.
 ## Connect
 
 - Portfolio: [rahin4.github.io](https://rahin4.github.io/)
-- Sisme music app: [rahin4.github.io/sisme](https://rahin4.github.io/sisme/)
 - GitHub: [github.com/Rahin4](https://github.com/Rahin4)
