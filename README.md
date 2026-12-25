@@ -22,7 +22,8 @@ I explore questions at the intersection of economics and technology, and build p
 | [Renewable Energy &amp; Grid Efficiency](https://github.com/Rahin4/Renewable-Energy-Integration-and-Energy-System-Efficiency) | Panel-data research on renewable energy integration and electricity grid losses. |
 | [AI Adoption &amp; Employment](https://github.com/Rahin4/Ai-Adoption-and-Job-replacement-Study) | Research on the relationship between AI adoption and employment outcomes. |
 | [Data Analysis](https://github.com/Rahin4/data-analysis) | Exploratory analysis and practical data science notebooks. |
-| [Coaching App](https://github.com/Rahin4/Coaching_app) | A Python application for coaching workflows and practice activities. |
+| [Tuhin Site](https://tuhin-site.vercel.app) | A portfolio and CMS for a Meta Ads and SEO specialist. |
+| [WorldLens](https://rahin4.github.io/) | Interactive economic, energy, climate, health, and poverty data for ~235 economies. |
 
 ## Interests
 
