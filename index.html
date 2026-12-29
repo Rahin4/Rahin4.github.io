@@ -264,16 +264,12 @@
       .shell { width: calc(100% - 36px); }
       .topbar {
         min-height: 64px;
-        align-items: flex-start;
-        flex-direction: column;
-        justify-content: center;
-        gap: 7px;
-        padding: 12px 0;
+        gap: 4px;
       }
-      .name { font-size: 16px; }
-      nav { gap: 3px; }
-      nav a { min-height: 38px; gap: 6px; padding: 0 8px; font-size: 12px; }
-      nav svg { width: 15px; height: 15px; }
+      .name { flex: none; font-size: 14px; letter-spacing: -.04em; white-space: nowrap; }
+      nav { flex: none; gap: 2px; }
+      nav a { min-height: 34px; gap: 4px; padding: 0 4px; font-size: 11px; }
+      nav svg { width: 13px; height: 13px; }
       .hero { padding: 58px 0 66px; }
       .eyebrow { margin-bottom: 21px; font-size: 11px; }
       h1 { margin-bottom: 20px; font-size: clamp(48px, 13vw, 68px); }
@@ -301,6 +297,12 @@
       .about p { font-size: 18px; }
       .contact { align-items: flex-start; flex-direction: column; padding: 24px; }
       footer { align-items: flex-start; flex-direction: column; justify-content: center; }
+    }
+    @media (max-width: 380px) {
+      .name { font-size: 12px; }
+      nav { gap: 0; }
+      nav a { gap: 3px; padding: 0 3px; font-size: 9px; }
+      nav svg { width: 12px; height: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
