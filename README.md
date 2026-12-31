@@ -18,6 +18,7 @@ I explore questions at the intersection of economics and technology, and build p
 | Project | What it explores |
 | --- | --- |
 | [Sisme](https://rahin4.github.io/sisme/) | A personal music player with search, favorites, playlists, and playback controls. |
+| [ExploreData](https://github.com/Rahin4/exploredata) | Turn messy files into one clean, trustworthy dataset entirely in the browser, without uploads. |
 | [Education &amp; Economic Growth](https://github.com/Rahin4/rethinking) | How skill composition and institutional quality relate to growth across economies. |
 | [Renewable Energy &amp; Grid Efficiency](https://github.com/Rahin4/Renewable-Energy-Integration-and-Energy-System-Efficiency) | Panel-data research on renewable energy integration and electricity grid losses. |
 | [AI Adoption &amp; Employment](https://github.com/Rahin4/Ai-Adoption-and-Job-replacement-Study) | Research on the relationship between AI adoption and employment outcomes. |
