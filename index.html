@@ -329,11 +329,463 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
+    :root {
+      color-scheme: light;
+      --ink: #14231f;
+      --muted: #63716c;
+      --blue: #176b5b;
+      --paper: #f4f3ed;
+      --white: #fffefa;
+      --line: #dedfd5;
+      --sans: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(194, 226, 207, .28), transparent 28rem),
+        var(--paper);
+      color: var(--ink);
+    }
+    .shell { width: min(1240px, calc(100% - 64px)); }
+    .topbar { min-height: 88px; }
+    .name {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 14px;
+      background: #163b32;
+      color: #d8ff9a;
+      font-size: 20px;
+      font-weight: 850;
+    }
+    .brand-copy { display: grid; gap: 3px; }
+    .brand-copy strong { font-size: 15px; }
+    .brand-copy small {
+      color: #77847e;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .13em;
+    }
+    nav {
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid #e2e3da;
+      border-radius: 999px;
+      background: rgba(255, 254, 250, .78);
+      box-shadow: 0 8px 25px rgba(21, 39, 32, .04);
+    }
+    nav a {
+      min-height: 40px;
+      padding: 0 15px;
+      border-radius: 999px;
+      color: #53645d;
+      font-size: 13px;
+    }
+    nav a:hover { border-color: transparent; background: #e9f0e7; color: #176b5b; }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      align-items: center;
+      gap: clamp(30px, 5vw, 72px);
+      min-height: 510px;
+      margin: 18px auto 72px;
+      padding: clamp(34px, 6vw, 76px);
+      overflow: hidden;
+      border: 1px solid #1e4238;
+      border-radius: 30px;
+      background:
+        radial-gradient(ellipse at 78% 8%, rgba(83, 140, 112, .25), transparent 25rem),
+        linear-gradient(128deg, #142923, #10201e 64%, #162b2a);
+      color: #f8fbf6;
+      box-shadow: 0 28px 70px rgba(30, 51, 42, .15);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image: radial-gradient(#d8ff9a 1px, transparent 1px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(90deg, transparent 28%, black);
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 23px;
+      color: #c7f18b;
+      font-size: 11px;
+      letter-spacing: .15em;
+    }
+    .hero .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c7f18b;
+      box-shadow: 0 0 14px #c7f18b;
+    }
+    h1 {
+      max-width: 670px;
+      margin-bottom: 20px;
+      font-size: clamp(53px, 6vw, 78px);
+      letter-spacing: -.075em;
+      line-height: .99;
+    }
+    h1 em { color: #c7f18b; font-style: normal; }
+    .intro {
+      max-width: 490px;
+      color: #bdcbc3;
+      font-size: clamp(16px, 1.5vw, 19px);
+      line-height: 1.7;
+    }
+    .actions { margin-top: 29px; }
+    .button {
+      min-height: 50px;
+      padding: 0 19px;
+      border-color: #c7f18b;
+      border-radius: 999px;
+      background: #c7f18b;
+      color: #173027;
+      font-size: 13px;
+    }
+    .button:hover { background: #dbffab; box-shadow: 0 10px 24px #c7f13c25; }
+    .button.secondary {
+      border-color: #496258;
+      background: transparent;
+      color: #f8fbf6;
+    }
+    .button.secondary:hover { background: #ffffff12; }
+    .hero-visual {
+      position: relative;
+      z-index: 1;
+      padding: 18px;
+      border: 1px solid #ffffff22;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #ffffff13, #ffffff05);
+      box-shadow: 0 25px 70px #00000024, inset 0 1px #ffffff18;
+      backdrop-filter: blur(8px);
+    }
+    .visual-heading, .visual-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .visual-heading {
+      color: #b8c9c0;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .15em;
+    }
+    .visual-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #c7f18b;
+      letter-spacing: .08em;
+    }
+    .visual-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c7f18b;
+    }
+    .hero-visual svg { display: block; width: 100%; height: auto; margin: 13px 0; }
+    .visual-footer { justify-content: flex-start; flex-wrap: wrap; }
+    .visual-footer span {
+      padding: 7px 9px;
+      border: 1px solid #ffffff20;
+      border-radius: 999px;
+      color: #d0dbd4;
+      font-size: 8px;
+      font-weight: 750;
+      letter-spacing: .11em;
+    }
+    section { padding: 0 0 82px; }
+    .education { padding: 0 0 88px; }
+    .section-head { align-items: end; margin-bottom: 24px; }
+    .section-kicker {
+      margin: 0 0 10px;
+      color: #718078;
+      font-size: 10px;
+      font-weight: 850;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h2 {
+      color: var(--ink);
+      font-size: clamp(30px, 3.5vw, 43px);
+      letter-spacing: -.055em;
+    }
+    .section-note { color: #6e7b74; font-size: 14px; }
+    .education-card {
+      grid-template-columns: 66px minmax(0, 1fr) auto;
+      gap: 19px;
+      padding: 22px 25px;
+      border-color: #dce1d7;
+      border-radius: 20px;
+      background: #fffefa;
+      box-shadow: 0 12px 32px rgba(31, 52, 42, .045);
+    }
+    .education-mark {
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: #e7f1df;
+      color: #28664f;
+      font-size: 20px;
+    }
+    .education-copy h3 { font-size: 20px; }
+    .education-copy p { color: #6e7b74; font-size: 14px; }
+    .education-details span { border-color: #e4e6dd; background: #f7f7f0; color: #56645d; }
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project {
+      --accent: #176b5b;
+      --accent-soft: #edf5e8;
+      min-height: 264px;
+      padding: 26px;
+      border: 1px solid #e3e4dc;
+      border-radius: 22px;
+      background: linear-gradient(145deg, var(--accent-soft), #fffefa 72%);
+      box-shadow: 0 10px 28px rgba(31, 52, 42, .045);
+    }
+    .project::before {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent 90%);
+    }
+    .project::after {
+      content: "";
+      position: absolute;
+      top: 49px;
+      right: 28px;
+      width: 88px;
+      height: 88px;
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 15%, transparent) 0 18%, transparent 19%),
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 13%, transparent), transparent);
+      transform: rotate(12deg);
+      transition: transform .25s ease;
+    }
+    .project:hover {
+      border-color: color-mix(in srgb, var(--accent) 44%, #e3e4dc);
+      box-shadow: 0 18px 38px color-mix(in srgb, var(--accent) 12%, transparent);
+      transform: translateY(-4px);
+    }
+    .project:hover::after { transform: rotate(24deg) scale(1.06); }
+    .project:nth-of-type(2) { --accent: #167b70; --accent-soft: #e5f5ed; }
+    .project:nth-of-type(3) { --accent: #7255b7; --accent-soft: #f1edfb; }
+    .project:nth-of-type(4) { --accent: #378158; --accent-soft: #eaf4e8; }
+    .project:nth-of-type(5) { --accent: #bd7630; --accent-soft: #fbf1e3; }
+    .project:nth-of-type(6) { --accent: #b65050; --accent-soft: #fbebea; }
+    .project:nth-of-type(7) { --accent: #3476a2; --accent-soft: #eaf2f7; }
+    .project:nth-of-type(8) { --accent: #b94b83; --accent-soft: #f8ebf1; }
+    .project:nth-of-type(9) { --accent: #247e88; --accent-soft: #e7f4f3; }
+    .project.featured {
+      grid-column: auto;
+      min-height: 290px;
+      border-color: #254e43;
+      background: linear-gradient(145deg, #204b3e, #142c27 78%);
+      color: #fffefa;
+    }
+    .project.featured::before {
+      height: 100%;
+      background:
+        radial-gradient(circle at 84% 37%, #c7f18b1c 0 14%, transparent 14.3%),
+        radial-gradient(circle at 84% 37%, transparent 0 20%, #c7f18b24 20.3% 20.8%, transparent 21.1%),
+        linear-gradient(90deg, #c7f18b, #c7f18b00 55%);
+    }
+    .project.featured::after {
+      top: 63px;
+      right: 36px;
+      width: 106px;
+      height: 106px;
+      border: 0;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #d8ff9a22 0 3px, #d8ff9a0a 4px 9px);
+      box-shadow: inset 0 0 0 1px #d8ff9a40, 0 0 50px #c7f18b18;
+      transform: none;
+    }
+    .project.featured:hover::after { transform: rotate(20deg) scale(1.06); }
+    .project:nth-of-type(2)::after {
+      top: 51px;
+      right: 28px;
+      width: 104px;
+      height: 77px;
+      border: 1px solid #167b7030;
+      border-radius: 12px;
+      background:
+        linear-gradient(to top, #167b7050 0 34%, transparent 34%) 13px 100% / 12px 100% no-repeat,
+        linear-gradient(to top, #167b7070 0 57%, transparent 57%) 34px 100% / 12px 100% no-repeat,
+        linear-gradient(to top, #167b7040 0 76%, transparent 76%) 55px 100% / 12px 100% no-repeat,
+        linear-gradient(to top, #167b7080 0 48%, transparent 48%) 76px 100% / 12px 100% no-repeat,
+        repeating-linear-gradient(to bottom, transparent 0 18px, #167b7018 19px 20px),
+        #ffffff7a;
+      transform: none;
+    }
+    .project-meta { position: relative; z-index: 1; color: #77867e; font-size: 9px; }
+    .featured .project-meta { color: #b7cfc4; }
+    .project h3, .featured h3 {
+      position: relative;
+      z-index: 1;
+      max-width: 76%;
+      margin: auto 0 9px;
+      color: var(--accent);
+      font-size: clamp(22px, 2.5vw, 29px);
+      letter-spacing: -.05em;
+      line-height: 1.1;
+    }
+    .project.featured h3 { color: #f8fbf6; font-size: 32px; }
+    .project p, .featured p {
+      position: relative;
+      z-index: 1;
+      max-width: 82%;
+      color: #64736b;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .featured p { color: #c2d3c9; }
+    .project-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 17px;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .04em;
+    }
+    .featured .project-link { color: #d8ff9a; }
+    .about {
+      grid-template-columns: .8fr 1.2fr;
+      gap: 60px;
+      padding: 64px 0 78px;
+      border-top-color: #daddd3;
+    }
+    .about .eyebrow { color: #54816b; }
+    .about h2 { max-width: 380px; }
+    .about p { color: #66746d; font-size: 18px; line-height: 1.8; }
+    .topics { gap: 8px; margin-top: 22px; }
+    .topics span {
+      padding: 9px 12px;
+      border-color: #dfe4d9;
+      background: #fffefa;
+      color: #52645a;
+    }
+    .contact {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(26px, 5vw, 46px);
+      border: 1px solid #21483c;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 92% 8%, #c7f18b24, transparent 17rem),
+        #18342d;
+      color: #f8fbf6;
+    }
+    .contact h2 { max-width: 600px; color: #f8fbf6; }
+    .contact .button { flex: none; }
+    footer {
+      min-height: 88px;
+      color: #748078;
+      font-size: 11px;
+    }
+    footer a { color: #176b5b; }
+    @media (max-width: 800px) {
+      .shell { width: min(100% - 40px, 680px); }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 44px; }
+      .hero-visual { max-width: 520px; }
+      .education-card { grid-template-columns: 64px minmax(0, 1fr); }
+      .education-mark { width: 64px; height: 64px; }
+      .education-details { grid-column: 2; }
+    }
+    @media (max-width: 540px) {
+      .shell { width: calc(100% - 32px); }
+      .topbar { min-height: 72px; gap: 8px; }
+      .name { gap: 8px; font-size: 12px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 12px; font-size: 17px; }
+      .brand-copy strong { font-size: 12px; }
+      .brand-copy small { font-size: 7px; }
+      nav { gap: 0; padding: 3px; }
+      nav a { min-height: 34px; gap: 0; padding: 0 8px; font-size: 10px; }
+      nav svg { display: none; }
+      .hero {
+        min-height: auto;
+        gap: 26px;
+        margin-top: 8px;
+        margin-bottom: 56px;
+        padding: 30px 23px 24px;
+        border-radius: 23px;
+      }
+      .hero .eyebrow { margin-bottom: 18px; font-size: 9px; }
+      h1 { font-size: clamp(48px, 13vw, 67px); }
+      .intro { font-size: 15px; }
+      .actions { gap: 9px; margin-top: 23px; }
+      .button { min-height: 45px; padding: 0 15px; font-size: 12px; }
+      .hero-visual { padding: 13px; border-radius: 17px; }
+      .visual-heading { font-size: 8px; }
+      section { padding-bottom: 62px; }
+      .education { padding-bottom: 65px; }
+      .section-head { display: block; margin-bottom: 19px; }
+      .section-note { margin-top: 9px; }
+      .education-card {
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 13px;
+        padding: 17px;
+        border-radius: 17px;
+      }
+      .education-mark { width: 52px; height: 52px; font-size: 16px; }
+      .education-copy h3 { font-size: 16px; }
+      .education-copy p { font-size: 12px; }
+      .education-details { grid-column: 1 / -1; justify-content: flex-start; }
+      .education-details span { font-size: 10px; }
+      .projects { grid-template-columns: 1fr; gap: 12px; }
+      .project, .project.featured { min-height: 245px; padding: 23px; border-radius: 19px; }
+      .project::after { top: 43px; right: 22px; width: 76px; height: 76px; }
+      .project.featured::after { top: 53px; right: 27px; width: 92px; height: 92px; }
+      .project:nth-of-type(2)::after { top: 44px; right: 22px; transform: scale(.85); transform-origin: top right; }
+      .project h3, .project.featured h3 { max-width: 78%; font-size: 25px; }
+      .project.featured h3 { font-size: 29px; }
+      .project p, .featured p { max-width: 95%; font-size: 12px; }
+      .about { grid-template-columns: 1fr; gap: 22px; padding: 50px 0 62px; }
+      .about p { font-size: 16px; }
+      .contact { align-items: flex-start; flex-direction: column; gap: 20px; padding: 25px; border-radius: 20px; }
+      footer { align-items: flex-start; flex-direction: column; justify-content: center; }
+    }
+    @media (max-width: 380px) {
+      .topbar { gap: 4px; }
+      .name { gap: 6px; }
+      .brand-mark { width: 30px; height: 30px; font-size: 14px; }
+      .brand-copy strong { font-size: 10px; }
+      .brand-copy small { display: none; }
+      nav a { padding: 0 4px; font-size: 8px; }
+    }
   </style>
 </head>
 <body>
   <header class="shell topbar" id="top">
-    <a class="name" href="#top">Ataharul Islam Rahin</a>
+    <a class="name" href="#top">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-copy"><strong>Ataharul Islam Rahin</strong><small>ECONOMICS · DATA · SOFTWARE</small></span>
+    </a>
     <nav aria-label="Main navigation">
       <a href="https://github.com/Rahin4" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -359,17 +811,47 @@
   </header>
   <main>
     <div class="shell hero">
-      <p class="eyebrow">Economics · AI · Data · Software</p>
-     <h1>Tech Enthusiast<br>Exploring AI, Development and <br> Computer Systems.</h1>
-      <p class="intro">I build reproducible research and practical software solutions across Economics, AI, Development and Computer Systems</p>
-      <div class="actions">
-        <a class="button" href="https://github.com/Rahin4" target="_blank" rel="noopener noreferrer">View GitHub</a>
-        <a class="button secondary" href="#projects">Explore Projects</a>
+      <div class="hero-copy">
+        <p class="eyebrow">Economics · AI · Data · Software</p>
+        <h1>Research meets<br>real-world <em>tools.</em></h1>
+        <p class="intro">I turn thoughtful questions into reproducible research and useful software across economics, AI, and data.</p>
+        <div class="actions">
+          <a class="button" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/Rahin4" target="_blank" rel="noopener noreferrer">Visit GitHub</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-heading"><span>IDEAS INTO EVIDENCE</span><span class="visual-status">IN PROGRESS</span></div>
+        <svg viewBox="0 0 500 270" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="chartFill" x1="250" y1="45" x2="250" y2="230" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#C7F18B" stop-opacity=".28"/>
+              <stop offset="1" stop-color="#C7F18B" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="chartLine" x1="42" y1="190" x2="459" y2="78" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#91D9A8"/>
+              <stop offset="1" stop-color="#D8FF9A"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#FFFFFF" stroke-opacity=".12">
+            <path d="M34 42.5H466M34 88.5H466M34 134.5H466M34 180.5H466M34 226.5H466"/>
+            <path d="M34.5 28V230M120.5 28V230M206.5 28V230M293.5 28V230M379.5 28V230M465.5 28V230"/>
+          </g>
+          <path d="M35 187C69 181 83 150 121 160C159 170 166 122 207 132C248 142 267 99 293 112C319 125 342 73 380 86C414 98 433 58 465 53V230H35V187Z" fill="url(#chartFill)"/>
+          <path d="M35 187C69 181 83 150 121 160C159 170 166 122 207 132C248 142 267 99 293 112C319 125 342 73 380 86C414 98 433 58 465 53" stroke="url(#chartLine)" stroke-width="3" stroke-linecap="round"/>
+          <g fill="#D8FF9A" stroke="#173027" stroke-width="3">
+            <circle cx="121" cy="160" r="6"/><circle cx="207" cy="132" r="6"/><circle cx="293" cy="112" r="6"/><circle cx="380" cy="86" r="6"/><circle cx="465" cy="53" r="6"/>
+          </g>
+          <g fill="#C2D3C9" font-family="Arial, sans-serif" font-size="10">
+            <text x="34" y="253">QUESTIONS</text><text x="184" y="253">EVIDENCE</text><text x="380" y="253">IDEAS IN USE</text>
+          </g>
+        </svg>
+        <div class="visual-footer"><span>APPLIED ECONOMICS</span><span>OPEN DATA</span><span>BUILDING IN PUBLIC</span></div>
       </div>
     </div>
     <section class="shell education" id="education" aria-labelledby="education-heading">
       <div class="section-head">
-        <h2 id="education-heading">Education</h2>
+        <div><p class="section-kicker">01 / Background</p><h2 id="education-heading">Education</h2></div>
       </div>
       <article class="education-card">
         <div class="education-mark" aria-hidden="true">SUST</div>
@@ -381,7 +863,8 @@
     </section>
     <section class="shell" id="projects">
       <div class="section-head">
-        <h2>Featured Projects</h2>
+        <div><p class="section-kicker">02 / Selected work</p><h2>Projects with purpose.</h2></div>
+        <p class="section-note">Research, experiments, and useful tools—each built to explore an idea.</p>
       </div>
       <div class="projects">
         <a class="project featured" href="/sisme/">
@@ -441,9 +924,10 @@
       </div>
     </section>
     <section class="shell about" id="about">
-      <div><p class="eyebrow">A little about me</p><h2>Economics, data &amp; technology</h2></div>
+      <div><p class="section-kicker">03 / About</p><h2>Curious by nature. Practical by design.</h2></div>
       <div>
-        <p>I build reproducible research and useful software, exploring questions across Economics, AI,data and computer systems. Also, i explore tools that make ideas practical.</p>
+        <p>I’m an economics student at Shahjalal University of Science and Technology, interested in how evidence and technology can make complex ideas easier to understand and act on.</p>
+        <p>I build reproducible research and practical tools across economics, AI, data, and computer systems.</p>
         <div class="topics" aria-label="Areas of interest">
           <span>Applied Economics</span><span>AI &amp; Data Science</span><span>Economics</span><span>Computer Systems</span>
         </div>
@@ -457,7 +941,8 @@
     </section>
   </main>
   <footer class="shell">
-    <span>© 2026 Ataharul Islam Rahin</span>
+    <span>© 2026 Ataharul Islam Rahin · Built with curiosity.</span>
+    <a href="#top">Back to top ↑</a>
   </footer>
 </body>
 </html>
